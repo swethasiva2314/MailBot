@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAILBOT — Smart Inbox</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">✉</div><span>MAILBOT</span></div>
+    <div class="workspace-label">WORKSPACE</div>
+    <button class="nav-item active" data-category="ALL"><span>▣</span> All Mail <b id="all-count">0</b></button>
+    <div class="workspace-label">SMART CATEGORIES</div>
+    <button class="nav-item" data-category="IMPORTANT"><i class="dot red"></i> Important</button>
+    <button class="nav-item" data-category="MEDIUM"><i class="dot amber"></i> Medium</button>
+    <button class="nav-item" data-category="LOW"><i class="dot blue"></i> Low</button>
+    <button class="nav-item" data-category="OTHERS"><i class="dot purple"></i> Others</button>
+    <div class="workspace-label">SMART TOOLS</div>
+    <button class="nav-item" data-category="OTP"><span>⌁</span> OTP Manager <b class="tiny-tag">AUTO</b></button>
+    <div class="sidebar-bottom">
+      <div class="offline-card"><span class="status-dot"></span><div><strong>Local mode</strong><small>Saved emails available offline</small></div></div>
+      <small class="version">MAILBOT · LOCAL EDITION 1.0</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">YOUR PERSONAL EMAIL ASSISTANT</div><h1 id="page-title">All Mail</h1></div>
+      <div class="top-actions"><span class="connection"><i class="status-dot"></i> Offline-ready</span><button class="icon-button" id="voice-btn" title="Voice command">🎙</button><button class="primary-button" id="add-btn">＋ Add email</button></div>
+    </header>
+
+    <section class="welcome-panel">
+      <div><div class="welcome-kicker">A CLEARER WAY TO EMAIL</div><h2>Your inbox, <span>in focus.</span></h2><p>Less clutter. Better priorities. More time for what matters.</p></div>
+      <div class="welcome-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="mail-illustration">✉</div><div class="sparkle">✦</div></div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card"><div class="stat-label">TOTAL EMAILS</div><div class="stat-value" id="stat-total">0</div><div class="stat-foot">Stored on this device</div></div>
+      <div class="stat-card"><div class="stat-label">IMPORTANT</div><div class="stat-value red-text" id="stat-important">0</div><div class="stat-foot">Needs your attention</div></div>
+      <div class="stat-card"><div class="stat-label">MEDIUM PRIORITY</div><div class="stat-value amber-text" id="stat-medium">0</div><div class="stat-foot">Worth reviewing</div></div>
+      <div class="stat-card"><div class="stat-label">OTP MESSAGES</div><div class="stat-value purple-text" id="stat-otp">0</div><div class="stat-foot">Auto-expire after 24 hours</div></div>
+    </section>
+
+    <section class="inbox-section">
+      <div class="section-heading"><div><h3 id="list-heading">Your messages</h3><p>Automatically sorted by MAILBOT</p></div><div class="search-wrap"><span>⌕</span><input id="search" placeholder="Search emails..."></div></div>
+      <div class="email-layout">
+        <div class="email-list" id="email-list"><div class="loading">Loading your inbox...</div></div>
+        <article class="detail-panel" id="detail-panel"><div class="empty-detail"><div class="empty-icon">✉</div><h3>Select an email</h3><p>Your email details and AI summary will appear here.</p></div></article>
+      </div>
+    </section>
+    <footer>MAILBOT keeps demo emails in a local SQLite database. Gmail sync is not connected in this starter version.</footer>
+  </main>
+</div>
+
+<div class="modal-backdrop hidden" id="modal">
+  <div class="modal">
+    <div class="modal-head"><div><div class="eyebrow">ADD TO YOUR LOCAL INBOX</div><h2>New email</h2></div><button class="close-button" id="close-modal">×</button></div>
+    <form id="email-form">
+      <label>Sender<input name="sender" placeholder="e.g. College Portal" required></label>
+      <label>Subject<input name="subject" placeholder="Email subject" required></label>
+      <label>Message<textarea name="body" rows="6" placeholder="Paste or type the email content..." required></textarea></label>
+      <p class="form-hint">MAILBOT will automatically classify and summarise this message.</p>
+      <button class="primary-button full-width" type="submit">Add and analyse email</button>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
